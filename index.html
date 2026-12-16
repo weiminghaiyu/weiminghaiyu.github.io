@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Text Extractor — PDF to Markdown, Text &amp; JSON</title>
+  <meta name="description" content="Extract text, Markdown or JSON from PDFs you own or are authorized to process. Optional OCR for scanned pages. Simple USD page packs.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">PDF Text Extractor</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Turn PDFs into text, Markdown or JSON</h1>
+    <p class="lead">PDF Text Extractor is a focused web tool for extracting the text layer of PDF documents you own or are authorized to process. Scanned pages can optionally be processed with on-server OCR. One file per request, one output format at a time.</p>
+
+    <div class="actions">
+      <a class="btn" href="pricing.html">See pricing</a>
+      <a class="btn secondary" href="mailto:pdftext.support@gmail.com">Email support to order</a>
+    </div>
+    <p class="small muted">Payments are processed by Waffo Pancake (www.waffo.ai) as Merchant of Record. To purchase a pack or ask about access, email support: we reply with a Waffo Pancake checkout link and processing instructions.</p>
+
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>PDF → Markdown</h3>
+        <p>Extracts text paragraphs and simple table rows into readable Markdown for reading, copying and light formatting.</p>
+      </div>
+      <div class="card">
+        <h3>PDF → Plain text</h3>
+        <p>Returns extracted text for downstream scripts or copy-paste. JSON output includes per-page text boundaries.</p>
+      </div>
+      <div class="card">
+        <h3>PDF → JSON</h3>
+        <p>Structured output with per-page text and extraction metadata, suitable for developers and downstream workflows.</p>
+      </div>
+    </div>
+
+    <h2>Optional OCR (assisted, not guaranteed)</h2>
+    <p>Text-based PDFs are extracted directly. For scanned pages, an optional OCR pass can extract visible text with the server's OCR engine. OCR is an assistance feature: recognition errors, layout loss and missing characters are possible, especially with low-resolution scans, handwriting, multi-column layouts or complex tables.</p>
+
+    <h2>What it is not</h2>
+    <ul class="tight">
+      <li>It is <strong>not</strong> an invoice, accounting, tax or legal extraction service. It does not guarantee specific invoice fields, totals, line items or compliance accuracy.</li>
+      <li>It is <strong>not</strong> a document storage, document management or archival service. Uploaded files are processed per request; see the <a href="privacy.html">Privacy Policy</a> for data-flow and retention boundaries.</li>
+      <li>It does <strong>not</strong> guarantee complete fidelity of tables, layout, formulas, images, signatures or annotations.</li>
+      <li>It is not a substitute for human review of important documents.</li>
+    </ul>
+
+    <h2>Technical limits</h2>
+    <table>
+      <thead><tr><th>Limit</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>File type</td><td>PDF only (.pdf). Encrypted or password-protected PDFs are rejected.</td></tr>
+        <tr><td>File size</td><td>Up to 20 MB per file</td></tr>
+        <tr><td>Pages</td><td>Up to 50 pages per file (you may choose fewer pages)</td></tr>
+        <tr><td>OCR pages</td><td>Up to 10 scanned pages per file, included in the pack page balance</td></tr>
+        <tr><td>Extracted text</td><td>Up to 300,000 characters per file</td></tr>
+        <tr><td>Processing timeout</td><td>About 45 seconds per file</td></tr>
+        <tr><td>Output</td><td>One format per request: Markdown, text or JSON</td></tr>
+        <tr><td>Language support</td><td>Text PDFs: embedded text as-is. OCR: English and Simplified/Traditional Chinese where available; other languages may produce partial or no text.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Files above these limits are rejected or truncated according to the request settings. Availability and limits may change to protect the Service.</p>
+
+    <h2>Who it is for</h2>
+    <ul class="tight">
+      <li>Developers and small teams that need text from PDFs they already have the right to process.</li>
+      <li>Researchers, writers and operators converting their own PDFs into Markdown or JSON for further work.</li>
+      <li>Anyone who needs a single-purpose extractor without a document-storage account.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>Choose a prepaid page pack on the <a href="pricing.html">Pricing page</a> and email <a href="mailto:pdftext.support@gmail.com">pdftext.support@gmail.com</a>; we reply with a Waffo Pancake checkout link and processing instructions.</li>
+      <li>Complete payment through Waffo Pancake (www.waffo.ai), which acts as Merchant of Record for the purchase.</li>
+      <li>Submit your PDF using the upload/processing endpoint provided after purchase. The server extracts the text layer (and optional OCR) in an isolated per-request working directory, then returns the result.</li>
+      <li>Copy or download the returned text, Markdown or JSON. Packages are prepaid page credits counted per processed page; there is no document library or account dashboard in the initial version.</li>
+    </ol>
+
+    <div class="panel">
+      <h2 style="margin-top:0">Pricing</h2>
+      <p>One-time prepaid page packs in USD: <strong>$5 for 500 pages</strong>, <strong>$10 for 1,200 pages</strong>, and <strong>$20 for 3,000 pages</strong>. OCR is included within the limits above. See the <a href="pricing.html">Pricing page</a> for details, and the <a href="refund.html">Refund Policy</a> for refund terms.</p>
+    </div>
+
+    <h2>Support</h2>
+    <p>Questions or orders: email <a href="mailto:pdftext.support@gmail.com">pdftext.support@gmail.com</a> or see the <a href="contact.html">Contact page</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>Support: <a href="mailto:pdftext.support@gmail.com">pdftext.support@gmail.com</a></p>
+      <p class="small">© 2026 PDF Text Extractor. Payments are processed by <a href="https://www.waffo.ai" rel="noopener noreferrer">Waffo Pancake (www.waffo.ai)</a> as Merchant of Record.</p>
+    </div>
+  </footer>
+</body>
+</html>
