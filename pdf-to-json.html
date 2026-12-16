@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF to JSON — Extract PDF Text &amp; Tables as JSON (Sample Output) — PDF Text Extractor</title>
+  <meta name="description" content="Convert a PDF into JSON with per-page text and detected table rows. See real sample output, schema fields, limits and what is not guaranteed. Simple USD page packs.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">PDF Text Extractor</a>
+      <nav class="main" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="pdf-to-json.html" aria-current="page">PDF to JSON</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Convert a PDF to JSON</h1>
+    <p class="lead">PDF Text Extractor can return a single JSON document per PDF: per-page extracted text, best-effort detected table rows as arrays, basic document metadata and extraction stats. It is a generic text-extraction output, not an invoice-field parser or a guaranteed table-reconstruction engine.</p>
+
+    <div class="actions">
+      <a class="btn" href="pricing.html">See pricing</a>
+      <a class="btn secondary" href="mailto:pdftext.support@gmail.com?subject=PDF%20to%20JSON%20-%20Pack%20inquiry">Email support to order</a>
+    </div>
+
+    <h2>What the JSON output contains</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>schemaVersion</code>, <code>docId</code></td><td>Output schema version and a generated document id (<code>doc-001</code>, not your filename).</td></tr>
+        <tr><td><code>title</code>, <code>pageCount</code>, <code>processedPages</code>, <code>truncated</code></td><td>Document title when present in the PDF metadata/text; total pages, pages processed and whether a page limit truncated processing.</td></tr>
+        <tr><td><code>metadata</code></td><td>PDF metadata fields when available (for example title, author, producer, creation/modification date); values may be empty or generic depending on how the PDF was created.</td></tr>
+        <tr><td><code>ocr</code></td><td>OCR mode, engine/language information and OCR page records. OCR is optional and only applies to scanned/image pages within the OCR page limit.</td></tr>
+        <tr><td><code>pages[]</code></td><td>One entry per processed page: <code>page</code>, <code>method</code> (<code>text</code> or OCR), <code>chars</code>, <code>text</code> and <code>elapsedMs</code>.</td></tr>
+        <tr><td><code>tables[]</code></td><td>Best-effort detected tables: <code>page</code>, <code>index</code>, and <code>rows</code> as arrays of string cells. Header and summary rows are not classified or converted to numbers.</td></tr>
+        <tr><td><code>stats</code>, <code>notes</code></td><td>Counts and timing/statistics plus extraction notes; <code>notes</code> is an array of strings.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">All extracted values are returned as text/strings in JSON; no currency conversion, numeric typing or invoice field mapping is applied.</p>
+
+    <h2>Real sample: one-page PDF → JSON</h2>
+    <p><strong>Input description:</strong> a one-page fictional test PDF (<code>invoice_table.pdf</code>, 1 page, text layer present, one simple table, 358 extracted characters). The company names and invoice number in it are fictional sample data generated for testing. No OCR was needed (<code>ocrPageCount: 0</code>).</p>
+    <p class="small muted">The JSON below is an excerpt of actual output from the local extractor (2,252 bytes total; some metadata keys and timing values abbreviated for page length; page text and table cell values are unchanged):</p>
+    <pre>{
+  "schemaVersion": "1.1",
+  "prototype": "pdf-extract-actor/0.3.0-permissive",
+  "docId": "doc-001",
+  "title": "Invoice INV-2026-0042",
+  "pageCount": 1,
+  "processedPages": 1,
+  "truncated": false,
+  "metadata": {
+    "author": "Mock Supplier GmbH",
+    "title": "Invoice INV-2026-0042",
+    "producer": "ReportLab PDF Library - (opensource)"
+  },
+  "ocr": { "mode": "auto", "engine": "windows-ocr", "language": "en-US", "pages": [] },
+  "pages": [
+    {
+      "page": 1,
+      "method": "text",
+      "chars": 358,
+      "text": "INVOICE\n\nMock Supplier GmbH | Sample Street 12 | 10115 Berlin, Germany\n\nInvoice No: INV-2026-0042\nInvoice Date: 2026-03-15\nBill To: Example Buyer Ltd, 42 Demo Road, London\n\nDescription Qty Unit Price Amount\n\nOffice Chair 2 249.50 499.00\n\nStanding Desk 1 549.00 549.00\n\nMonitor Arm 3 79.00 237.00\n\nShipping 1 25.00 25.00\n\nSubtotal 1,310.00\n\nVAT (19%) 248.90\n\nTotal 1,558.90\n\nPayment due within 30 days. This is a fictional sample invoice.",
+      "elapsedMs": 12
+    }
+  ],
+  "tables": [
+    {
+      "page": 1,
+      "index": 1,
+      "rows": [
+        ["Description", "Qty", "Unit Price", "Amount"],
+        ["Office Chair", "2", "249.50", "499.00"],
+        ["Standing Desk", "1", "549.00", "549.00"],
+        ["Monitor Arm", "3", "79.00", "237.00"],
+        ["Shipping", "1", "25.00", "25.00"],
+        ["Subtotal", "", "", "1,310.00"],
+        ["VAT (19%)", "", "", "248.90"],
+        ["Total", "", "", "1,558.90"]
+      ]
+    }
+  ],
+  "stats": { "charCount": 358, "tableCount": 1, "ocrPageCount": 0, "elapsedMs": 100 },
+  "notes": []
+}</pre>
+
+    <h2>JSON or Markdown?</h2>
+    <p>Both formats are generated from the same extracted text and table data, but you choose one output format per request:</p>
+    <ul class="tight">
+      <li><strong>JSON</strong> — best when a script or application will consume per-page text, table rows and metadata; values are structured fields rather than one formatted document.</li>
+      <li><strong>Markdown</strong> — best for reading, copying or editing by hand; tables are rendered as pipe tables. For the same one-page sample, the Markdown output includes the page text plus a table block like:</li>
+    </ul>
+    <pre>| Description | Qty | Unit Price | Amount |
+| --- | --- | --- | --- |
+| Office Chair | 2 | 249.50 | 499.00 |
+| Standing Desk | 1 | 549.00 | 549.00 |
+| Monitor Arm | 3 | 79.00 | 237.00 |
+| Shipping | 1 | 25.00 | 25.00 |
+| Subtotal |  |  | 1,310.00 |
+| VAT (19%) |  |  | 248.90 |
+| Total |  |  | 1,558.90 |</pre>
+    <p class="small muted">The table above is an excerpt of the real Markdown output for the same fictional test PDF.</p>
+
+    <h2>What is not guaranteed</h2>
+    <ul class="tight">
+      <li><strong>No invoice/accounting/legal accuracy:</strong> the extractor does not identify invoice fields, validate totals or tax, or produce accounting/legal records. The sample above is a simple fictional document; real invoices and scanned documents need human review.</li>
+      <li><strong>Table detection is best-effort:</strong> complex tables, merged cells, multi-page tables, borderless tables, nested content or multi-column layouts may be missed, split or have cells in the wrong order. <code>tables[]</code> is a convenience array of detected rows, not a normalized schema.</li>
+      <li><strong>OCR is assisted and error-prone:</strong> scanned pages may have recognition errors, missing characters or layout loss. Scanned-page tables are not rebuilt into structured table arrays; OCR text appears in page text.</li>
+      <li><strong>Text order/layout:</strong> headers, footers, page numbers and multi-column text may appear in unexpected order; PDF metadata fields may be missing or generic.</li>
+      <li><strong>No document storage:</strong> the result is returned for the request; see the <a href="privacy.html">Privacy Policy</a> for processing and retention boundaries.</li>
+    </ul>
+
+    <h2>Technical limits</h2>
+    <ul class="tight">
+      <li>PDF only; encrypted or password-protected PDFs are rejected.</li>
+      <li>Up to 20 MB per file; up to 50 pages per file; up to 300,000 extracted characters per file; about 45 seconds processing limit per file.</li>
+      <li>OCR is optional and limited to 10 scanned pages per file (included in the prepaid page balance).</li>
+      <li>One PDF and one output format (Markdown, text or JSON) per request. Pages are counted per processed page.</li>
+    </ul>
+
+    <div class="panel">
+      <h2 style="margin-top:0">Pricing</h2>
+      <p>Prepaid page packs in USD: <strong>$5 for 500 pages</strong>, <strong>$10 for 1,200 pages</strong>, <strong>$20 for 3,000 pages</strong>. OCR is included within the limits above. Payments are processed by <a href="https://www.waffo.ai" rel="noopener noreferrer">Waffo Pancake (www.waffo.ai)</a> as Merchant of Record. See <a href="pricing.html">Pricing</a> and the <a href="refund.html">Refund Policy</a>.</p>
+      <p><a class="btn" href="mailto:pdftext.support@gmail.com?subject=PDF%20to%20JSON%20-%20Pack%20inquiry">Email support to order</a></p>
+    </div>
+
+    <h2>Support</h2>
+    <p>Questions about PDF-to-JSON output or orders: email <a href="mailto:pdftext.support@gmail.com">pdftext.support@gmail.com</a> or see the <a href="contact.html">Contact page</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="pdf-to-json.html">PDF to JSON</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="refund.html">Refunds</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>Support: <a href="mailto:pdftext.support@gmail.com">pdftext.support@gmail.com</a></p>
+      <p class="small">© 2026 PDF Text Extractor. Payments are processed by <a href="https://www.waffo.ai" rel="noopener noreferrer">Waffo Pancake (www.waffo.ai)</a> as Merchant of Record.</p>
+    </div>
+  </footer>
+</body>
+</html>
