@@ -102,3 +102,14 @@ footer.site {
 footer.site nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
 footer.site a { color: var(--muted); }
 code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+
+pre {
+  background: #f0f4f8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+}
